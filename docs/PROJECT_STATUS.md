@@ -23,7 +23,7 @@ Key: ✅ complete · 👤 needs Andrew (outside the repository)
 | 3 | Verbatim YouTube auto-generated transcript, viewable on the site | ✅ | Same tab: 175 timestamped lines, word for word (process log Part 27 explains how this was checked) |
 | 4a | Overview; demo of what was created | ✅ | Overview tab; Simulator, Theory and Control Design tabs; video |
 | 4b | Clearly an AI project exploring AI capabilities | ✅ | Overview "How it was built"; AI Workflow tab; `docs/comparison.md` |
-| 4c | Process: models, services, prompts | ✅ | AI Workflow tab (models, 7-stage timeline, key prompts); References §04; `docs/process-log.md` (all 48 prompts) |
+| 4c | Process: models, services, prompts | ✅ | AI Workflow tab (models, 7-stage timeline, key prompts); References §04; `docs/process-log.md` (all 49 prompts) |
 | 4d | Planning and iteration, with Andrew's guidance and reasoning | ✅ | AI Workflow timeline and decision table; `docs/critique-decisions.md`; `docs/plan-*.md` |
 | 4e | Key technical details from the course | ✅ | Theory and Control Design tabs (every equation with units and meaning); Overview "Course concepts" |
 | 4f | What was learned and what to learn next | ✅ | AI Workflow tab, "In Andrew's words" (his own text); slide 17; video at 12:13 |
@@ -33,7 +33,7 @@ Key: ✅ complete · 👤 needs Andrew (outside the repository)
 | 5c | Implement with at least 2 different AI models and compare | ✅ | Claude build at the site root; Gemini build frozen at `/gemini/`; `docs/comparison.md`; AI Workflow comparison table |
 | 6 | Attribution, and what each group member contributed | ✅ | References §05 (individual project: Andrew's role and each model's role) |
 | R | Rubric artefacts: plan and comparison, web app, PowerPoint | ✅ | Plans and comparison in `docs/`; the site; the 18-slide deck on the Video tab (PDF and PPTX downloads) |
-| P | Chat history and prompts (syllabus AI policy) | ✅ | `docs/process-log.md`, Parts 1–28, prompts 1–48. Part 1 notes that the conversation that produced plan v1 is not in the repository. |
+| P | Chat history and prompts (syllabus AI policy) | ✅ | `docs/process-log.md`, Parts 1–29, prompts 1–49. Part 1 notes that the conversation that produced plan v1 is not in the repository. |
 
 ## 2. Verification (2026-11-28, final audit)
 

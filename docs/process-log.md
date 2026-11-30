@@ -662,3 +662,7 @@ Before that, two chat-only prompts (nothing in the repo changed):
 - The frozen Gemini build keeps its original CDN tags.
 
 **Results (local):** `npm test` 65/65; content 86/86; accessibility 0 violations; smoke test 0 failures; sweep clean.
+
+**Follow-up:** the first CI run of this commit failed, and nothing was deployed. The new prompt-count check found that
+the site still said 48 after this prompt (49) was logged. The count was updated to 49, and `docs/PROJECT_STATUS.md` now
+says Parts 1–29.
