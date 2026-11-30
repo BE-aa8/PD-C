@@ -101,7 +101,29 @@ is unchanged (Theory tab, card 02).
 4. **Book-only facts** (§3, "Taken from the textbook"): be ready to show the textbook page if asked. Andrew has already
    checked them against the book.
 
-## 5. Known limitations (stated on the site)
+## 5. Security (checked 2026-11-30, process log Part 29)
+
+| Item | Status |
+|---|---|
+| Secrets in the repository | None. All branches and the full history were scanned for API keys, tokens, private keys and passwords (0 hits), and no `.env` or credential files were ever committed. `.gitignore` now also excludes `.env.*`, `*.pem`, `*.p12`, credential/service-account JSON, `secrets.*` and `.claude/settings.local.json`. |
+| Gemini API key | Stored only as the GitHub Actions secret `GEMINI_API_KEY`. It is used only by `gemini-build.yml`, which runs only when started manually by someone with write access. Fork pull requests never receive secrets, and `ci.yml` uses no secrets. |
+| Gemini spending | Locked in the repo: `BUDGET_USD: "0"`, so `run-gemini.sh` refuses every paid run. The real lock is on Google's side; see the steps below. |
+| Website | Static. No forms, cookies, analytics or user data. YouTube loads only on click, from youtube-nocookie.com. KaTeX, Plotly and three.js carry Subresource Integrity hashes, so a tampered CDN file is blocked. CI (`tools/check_sri.mjs`) checks every hash against the live CDN before each deploy. |
+| CI permissions | `contents: read` by default; only the deploy job gets `pages: write` / `id-token: write`, and only on `main`. |
+
+**Steps only Andrew can do:**
+1. In Google AI Studio (API keys), delete the Gemini key if nothing else uses it, or set a budget alert or cap on its
+   Cloud project.
+2. Delete the repository secret `GEMINI_API_KEY` (Settings → Secrets and variables → Actions) once it's no longer
+   needed.
+3. Turn on Secret scanning and Push protection (Settings → Code security).
+4. Turn on GitHub email privacy (account Settings → Emails). The initial commit, made on GitHub in September 2026, shows
+   a personal email address; removing it would mean rewriting every commit, so it has been left.
+
+The frozen Gemini build (`site/gemini/`) is left exactly as Gemini produced it, so its CDN tags have no integrity
+hashes.
+
+## 6. Known limitations (stated on the site)
 
 - Minimal model: the meal appears in the blood instantly, insulin absorption is lumped, and there is no glucagon.
   Results below about 40 mg/dL are qualitative.

@@ -57,6 +57,8 @@ jobs:
       - name: npm test
         if: steps.has_tests.outputs.run == 'true'
         run: npm test
+      - name: CDN files match their Subresource Integrity hashes (site/index.html)
+        run: node tools/check_sri.mjs
 
   browser:
     name: Browser smoke test

@@ -9,3 +9,10 @@ node_modules/
 smoke-results/
 package-lock.json
 dist/
+.env.*
+*.pem
+*.p12
+credentials*.json
+service-account*.json
+secrets.*
+.claude/settings.local.json

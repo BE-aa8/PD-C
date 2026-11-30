@@ -625,3 +625,40 @@ Before that, two chat-only prompts (nothing in the repo changed):
 - Accessibility test: 0 violations at any severity, including with slow fonts.
 - Smoke test: 0 failures.
 - Sweep: no errors, no failed requests, no overflow.
+
+**Final results (CI run on `d77e4bc`):** all jobs green, including deploy and the live-site tests.
+
+### Part 29: Security lock-down
+
+**Prompt (verbatim):** 49. "One last thing, make sure everything that needs to be secure is secure. No passwords, API key budgeting locked, etc"
+
+**Plan:** `docs/plan-security-claude.md`.
+
+**Checked:**
+- **Repository and history:** every branch and the full history were scanned for Google, OpenAI and Anthropic keys,
+  GitHub and Slack tokens, AWS keys, private keys and passwords. 0 hits, and no credential files were ever committed.
+- **The Gemini key:** it exists only as a GitHub Actions secret. The workflow can only be started manually by someone
+  with write access, and the free-text message goes through `env:`, not straight into the shell.
+- **The site:** it has no data collection.
+- **CI:** permissions are minimal.
+
+**Changed:**
+- **Gemini budget:** `BUDGET_USD` set to "0" in `gemini-build.yml`. Every paid Gemini run is now refused; the
+  estimated spend was already over the old $20 cap, so nothing could run anyway.
+- **Subresource Integrity:**
+  - sha384 hashes added for KaTeX (CSS and JS), Plotly, three.js and OrbitControls;
+  - `tools/check_sri.mjs` was added to CI to check them against the live CDN before deploying;
+  - a local negative test confirmed a tampered Plotly file is blocked.
+- **`.gitignore`:** now covers more secret file patterns.
+- **`docs/PROJECT_STATUS.md` §5:** a security section with the steps only Andrew can do:
+  - delete the Gemini key or cap its budget in Google AI Studio / Cloud;
+  - delete the repository secret;
+  - turn on secret scanning and push protection;
+  - turn on GitHub email privacy.
+
+**Not changed:**
+- The initial commit (September 2026, made on GitHub) shows Andrew's personal email. Removing it would rewrite every
+  commit hash and need a force-push, so that's left to him.
+- The frozen Gemini build keeps its original CDN tags.
+
+**Results (local):** `npm test` 65/65; content 86/86; accessibility 0 violations; smoke test 0 failures; sweep clean.
