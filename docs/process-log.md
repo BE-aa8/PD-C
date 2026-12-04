@@ -666,3 +666,18 @@ Before that, two chat-only prompts (nothing in the repo changed):
 **Follow-up:** the first CI run of this commit failed, and nothing was deployed. The new prompt-count check found that
 the site still said 48 after this prompt (49) was logged. The count was updated to 49, and `docs/PROJECT_STATUS.md` now
 says Parts 1–29.
+
+### Part 30: Contact email on the site
+
+**Prompt (verbatim):** 50. "could you add my personal email to the top of my website in a fashionable way: andrewaldr@gmail.com"
+
+**Plan:** `docs/plan-contact-email-claude.md`.
+
+**Decision:** CLAUDE.md says not to commit anything personal. Andrew explicitly asked to publish this address as his
+public contact, so it is an exception for this one item. Claude pointed out that a public address can attract spam.
+
+**What changed:**
+- A pill-shaped author chip at the very top of the Overview hero: an "A" monogram, "By Andrew", an envelope icon and a
+  mailto link.
+- The same address in the footer's Project column, so it can be reached from every tab.
+- A content check that both links are correct.
