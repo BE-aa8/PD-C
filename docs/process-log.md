@@ -681,3 +681,13 @@ public contact, so it is an exception for this one item. Claude pointed out that
   mailto link.
 - The same address in the footer's Project column, so it can be reached from every tab.
 - A content check that both links are correct.
+
+### Part 31: Contact email on the slides
+
+**Prompt (verbatim):** 51. "can you also add it to the slides, push"
+
+**What changed:**
+- Slide 1: `andrewaldr@gmail.com` under the name line, in the deck's sage accent.
+- Slide 18: a "Questions? andrewaldr@gmail.com" line under the site link.
+- The deck passed `validate.py`. The site's slide images and PDF/PPTX downloads were rebuilt with
+  `tools/build_slides.py`, and the captions for slides 1 and 18 were updated.

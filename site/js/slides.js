@@ -4,7 +4,7 @@ export const DECK = {
   pdf: 'slides/closing-the-loop-slides.pdf',
   pptx: 'slides/closing-the-loop-slides.pptx',
   slides: [
-    'Title: Closing the Loop, an artificial-pancreas control simulator',
+    'Title: Closing the Loop, an artificial-pancreas control simulator (Andrew Aldrich, andrewaldr@gmail.com)',
     'The project in three numbers: 26 critique decisions, 33 of 33 shared tests passed, 40 prompts logged',
     'The engineering problem: blood glucose is a process with a late sensor',
     'Six lessons: four about control, two about AI',
@@ -21,6 +21,6 @@ export const DECK = {
     'Lesson 6: two builds, same tests (Claude Opus 5.5 vs. Gemini Flash)',
     'Recap: all six lessons',
     'Conclusions: what I learned',
-    'Try it yourself: be-aa8.github.io/PD-C',
+    'Try it yourself: be-aa8.github.io/PD-C · questions: andrewaldr@gmail.com',
   ].map((title, i) => ({ src: `slides/slide-${String(i + 1).padStart(2, '0')}.webp`, title })),
 };
